@@ -14,6 +14,10 @@ ENTRY = (
 
 
 def main() -> None:
+    # The brief caps the line at 160 chars and one line: fail loudly
+    # instead of silently shipping an entry that breaks the rules.
+    if not ENTRY.strip() or len(ENTRY) > 160 or "\n" in ENTRY:
+        raise SystemExit("entry must be one line of 1-160 characters")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
